@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8 Years of Love ❤️ Merry Christmas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a472a 0%, #2d5a3d 50%, #0f2818 100%);
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Snowflakes Animation */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            z-index: 9999;
+            color: #fff;
+            font-size: 1em;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: sparkle 1.5s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            color: #ffd700;
+            text-shadow: 0 0 20px #ffd700, 0 0 40px #ff6b6b;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 20px #ffd700, 0 0 40px #ff6b6b;
+            }
+            50% {
+                text-shadow: 0 0 30px #ffd700, 0 0 60px #ff6b6b, 0 0 80px #ff6b6b;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #ffb3ba;
+            margin-top: 10px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Section Styling */
+        .section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section-title {
+            font-size: 2.5em;
+            color: #ffd700;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 0 0 10px #ffd700;
+        }
+
+        /* Music Player */
+        .music-player {
+            text-align: center;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border: 3px solid #ffd700;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+
+        .playlist {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .song-btn {
+            background: linear-gradient(135deg, #c41e3a 0%, #165b33 100%);
+            border: 2px solid #ffd700;
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .song-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ffd700;
+        }
+
+        .song-btn.active {
+            background: linear-gradient(135deg, #ffd700 0%, #ff6b6b 100%);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 20px #ffd700;
+            }
+            50% {
+                box-shadow: 0 0 40px #ffd700, 0 0 60px #ff6b6b;
+            }
+        }
+
+        /* Gallery */
+        .gallery {
+            position: relative;
+            text-align: center;
+        }
+
+        .gallery-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .gallery-image.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .gallery-nav {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #c41e3a 0%, #165b33 100%);
+            border: 2px solid #ffd700;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #ffd700;
+        }
+
+        /* Message */
+        .message-box {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.2) 0%, rgba(255, 215, 0, 0.2) 100%);
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            padding: 30px;
+            font-size: 1.2em;
+            line-height: 1.8;
+            text-align: center;
+            font-style: italic;
+            color: #ffe4e1;
+            transition: all 0.3s ease;
+        }
+
+        /* Countdown */
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #ffd700;
+        }
+
+        .countdown-number {
+            font-size: 3em;
+            color: #ffd700;
+            font-weight: bold;
+            text-shadow: 0 0 10px #ffd700;
+        }
+
+        .countdown-label {
+            font-size: 1.2em;
+            color: #ffb3ba;
+            margin-top: 10px;
+        }
+
+        /* Memory Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+            border-left: 5px solid #ffd700;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(10px);
+        }
+
+        .timeline-year {
+            color: #ffd700;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* Heart Animation */
+        .heart {
+            color: #ff6b6b;
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            margin-top: 50px;
+            font-size: 1.1em;
+            color: #ffb3ba;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+            .section {
+                padding: 25px;
+            }
+            .countdown {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Snowflakes -->
+    <div id="snowflakes"></div>
+    
+    <!-- Sparkles -->
+    <div id="sparkles"></div>
+
+    <header>
+        <h1>8 Years of Love <span class="heart">❤️</span></h1>
+        <p class="subtitle">Merry Christmas to My Beloved Chloe</p>
+    </header>
+
+    <div class="container">
+        <!-- Music Player Section -->
+        <div class="section">
+            <h2 class="section-title">🎵 Christmas Music 🎵</h2>
+            <div class="music-player">
+                <p style="font-size: 1.2em; margin-bottom: 20px;">Choose your favorite Christmas song:</p>
+                
+                <div class="video-container" id="video-container">
+                    <iframe id="youtube-player" src="https://www.youtube.com/embed/cSoI27m1b8g?autoplay=1&mute=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+
+                <div class="playlist">
+                    <button class="song-btn" data-video="cSoI27m1b8g">Jingle Bells</button>
+                    <button class="song-btn" data-video="LFEoo1_tDq4">Silent Night</button>
+                    <!-- <button class="song-btn" data-video="v5ryZdpEHqM">White Christmas</button>
+                    <button class="song-btn" data-video="E8gmARGvPlI">Last Christmas</button>
+                    <button class="song-btn" data-video="N8NcQzMQN_U">Feliz Navidad</button> -->
+                </div>
+                <p id="now-playing" style="margin-top: 20px; font-size: 1.1em; color: #ffd700;">🎵 Now Playing: Jingle Bells - Classic</p>
+            </div>
+        </div>
+
+        <!-- Photo Gallery Section -->
+        <div class="section">
+            <h2 class="section-title">📸 Our Beautiful Memories 📸</h2>
+            <div class="gallery">
+                <div class="gallery-container">
+                    <img src="images/1.jpg" alt="Memory 1" class="gallery-image active">
+                    <img src="images/2.jpg" alt="Memory 2" class="gallery-image">
+                    <img src="images/3.jpg" alt="Memory 3" class="gallery-image">
+                    <img src="images/4.jpg" alt="Memory 4" class="gallery-image">
+                    <img src="images/5.jpg" alt="Memory 5" class="gallery-image">
+                </div>
+                <div class="gallery-nav">
+                    <button class="nav-btn" id="prev-btn">← Previous</button>
+                    <button class="nav-btn" id="next-btn">Next →</button>
+                </div>
+                <p style="margin-top: 15px; color: #ffb3ba;">Photo <span id="photo-number">1</span> of 5</p>
+            </div>
+        </div>
+
+        <!-- Love Message Section -->
+        <div class="section">
+            <h2 class="section-title">💝 My Christmas Wishes for You 💝</h2>
+            <div style="text-align: center; margin-bottom: 25px;">
+                <button id="wish-mode-btn" class="nav-btn">Wish Mode: Warm 🔥</button>
+            </div>
+            <div class="message-box" id="message-box">
+                <p>My Dearest Chloe (Bao Nguyen),</p>
+                <br>
+                <p>Eight wonderful years have passed since we first met on September 4th, 2017, and every moment with you has been a precious gift. This Christmas, I want you to know that you are the greatest blessing in my life.</p>
+                <br>
+                <p>Your smile brightens even the darkest winter days, and your love warms my heart more than any fireplace ever could. Through every season, every challenge, and every joy, you've been by my side, making life more beautiful.</p>
+                <br>
+                <p>As we celebrate this magical Christmas together, I wish for your happiness, health, and all the dreams your heart holds. May our love continue to grow stronger with each passing year, just like the evergreen trees that stand tall through winter.</p>
+                <br>
+                <p>Here's to 8 years of love, laughter, and countless memories - and to many more Christmases together. You are my forever, my always, my everything.</p>
+                <br>
+                <p>Merry Christmas, my love! ❤️🎄✨</p>
+                <br>
+                <p style="text-align: right;">Forever yours,<br>Minh Tri (Icebear)</p>
+            </div>
+        </div>
+
+        <!-- Countdown Section -->
+        <div class="section">
+            <h2 class="section-title">⏰ Time We've Shared Together ⏰</h2>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="years">8</div>
+                    <div class="countdown-label">Years</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="months">96</div>
+                    <div class="countdown-label">Months</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">2920</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number">∞</div>
+                    <div class="countdown-label">Love</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Memory Timeline Section -->
+        <div class="section">
+            <h2 class="section-title">📅 Our Love Story Timeline 📅</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2017-2018 - Innocent Beginnings</div>
+                    <p>Two young high school students with innocent hearts and pure feelings. Our love was simple, sweet, and beautifully naive - just like first love should be.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2019-2022 - College Years & Storms</div>
+                    <p>University life brought challenges and turbulent times. We were young, impulsive, and made mistakes. But through every storm and argument, we chose to stay. Thank you for not giving up on us.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2023-Now - Forever Love</div>
+                    <p>We've grown, we've learned, and our love has matured. Now we know that forever isn't just a promise - it's a choice we make every single day. Here's to our endless journey together.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Made with <span class="heart">❤️</span> for the most amazing person in the world</p>
+        <p style="margin-top: 10px;">Merry Christmas 2025 🎄✨</p>
+    </footer>
+
+    <script>
+        // Snowflakes
+        function createSnowflakes() {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            const snowflakeChars = ['❅', '❆', '✻', '✼', '❄'];
+            
+            for (let i = 0; i < 50; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.innerHTML = snowflakeChars[Math.floor(Math.random() * snowflakeChars.length)];
+                snowflake.style.left = Math.random() * 100 + '%';
+                snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+
+        // Sparkles
+        function createSparkles() {
+            const sparklesContainer = document.getElementById('sparkles');
+            
+            setInterval(() => {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparklesContainer.appendChild(sparkle);
+                
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 1500);
+            }, 300);
+        }
+
+        // Music Player with YouTube
+const songs = {
+  'cSoI27m1b8g': "Jingle Bells - Classic",
+  'LFEoo1_tDq4': "Silent Night - Traditional",
+};
+
+
+        const songButtons = document.querySelectorAll('.song-btn');
+        const nowPlaying = document.getElementById('now-playing');
+        const youtubePlayer = document.getElementById('youtube-player');
+
+function buildYoutubeSrc(videoId) {
+  const origin = encodeURIComponent(window.location.origin);
+  return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=0&playsinline=1&origin=${origin}`;
+}
+
+// Set initial
+youtubePlayer.src = buildYoutubeSrc('cSoI27m1b8g');
+
+// On click
+songButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    songButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const videoId = btn.getAttribute('data-video');
+    youtubePlayer.src = buildYoutubeSrc(videoId);
+
+    nowPlaying.textContent = `🎵 Now Playing: ${songs[videoId] ?? 'Unknown'}`;
+  });
+});
+
+
+        // Photo Gallery
+        let currentPhoto = 0;
+        const photos = document.querySelectorAll('.gallery-image');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const photoNumber = document.getElementById('photo-number');
+
+        function showPhoto(index) {
+            photos.forEach(photo => photo.classList.remove('active'));
+            photos[index].classList.add('active');
+            photoNumber.textContent = index + 1;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentPhoto = (currentPhoto - 1 + photos.length) % photos.length;
+            showPhoto(currentPhoto);
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentPhoto = (currentPhoto + 1) % photos.length;
+            showPhoto(currentPhoto);
+        });
+
+        // Initialize animations
+        createSnowflakes();
+        createSparkles();
+
+        // Update countdown with real calculations
+        const startDate = new Date('2017-09-04');
+        const today = new Date();
+        const diffTime = Math.abs(today - startDate);
+        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        const diffMonths = Math.floor(diffDays / 30);
+        const diffYears = Math.floor(diffDays / 365);
+        
+        document.getElementById('years').textContent = diffYears;
+        document.getElementById('days').textContent = diffDays;
+        document.getElementById('months').textContent = diffMonths;
+
+        // Wish Mode Messages
+        const wishModes = {
+            warm: {
+                emoji: '🔥',
+                message: `<p>My Dearest Chloe (Bao Nguyen),</p>
+                <br>
+                <p>Eight wonderful years have passed since we first met on September 4th, 2017, and every moment with you has been a precious gift. This Christmas, I want you to know that you are the greatest blessing in my life.</p>
+                <br>
+                <p>Your smile brightens even the darkest winter days, and your love warms my heart more than any fireplace ever could. Through every season, every challenge, and every joy, you've been by my side, making life more beautiful.</p>
+                <br>
+                <p>As we celebrate this magical Christmas together, I wish for your happiness, health, and all the dreams your heart holds. May our love continue to grow stronger with each passing year, just like the evergreen trees that stand tall through winter.</p>
+                <br>
+                <p>Here's to 8 years of love, laughter, and countless memories - and to many more Christmases together. You are my forever, my always, my everything.</p>
+                <br>
+                <p>Merry Christmas, my love! ❤️🎄✨</p>
+                <br>
+                <p style="text-align: right;">Forever yours,<br>Minh Tri (Icebear)</p>`
+            },
+            cute: {
+                emoji: '🥰',
+                message: `<p>To my sweetest Chloe! 💕</p>
+                <br>
+                <p>Hehe, can you believe it's been 8 whole years since September 4th, 2017? You still make my heart go boom boom like it's day one! 💓</p>
+                <br>
+                <p>You're literally the cutest thing ever (yes, even cuter than those Christmas puppies in sweaters!). Every time you smile, I swear the whole world gets brighter and my cheeks hurt from smiling back at you! 😊✨</p>
+                <br>
+                <p>This Christmas, I'm wishing for your days to be filled with hot cocoa, cozy blankets, and alllll the happiness your heart can hold! You deserve every sparkly, magical, wonderful thing in this world! 🎁⭐</p>
+                <br>
+                <p>Thank you for being my favorite person, my best friend, and my cuddle buddy for 8 amazing years! Here's to a million more Christmases of us being adorable together! 🎄💖</p>
+                <br>
+                <p>Love you to the moon and back and back again! 🌙💫</p>
+                <br>
+                <p style="text-align: right;">Your forever Icebear 🐻‍❄️,<br>Minh Tri xoxo</p>`
+            },
+            fire: {
+                emoji: '🔥',
+                message: `<p>Yo Chloe! 🔥💪</p>
+                <br>
+                <p>EIGHT YEARS! That's 2,920+ days of us being absolutely legendary together since September 4th, 2017! We didn't just survive - we THRIVED! 🚀</p>
+                <br>
+                <p>You're not just my girlfriend, you're my PARTNER IN CRIME, my RIDE OR DIE, my ABSOLUTE QUEEN! 👑 Through high school drama, college chaos, and every plot twist life threw at us - we conquered it ALL!</p>
+                <br>
+                <p>This Christmas, I'm hyped for everything we're gonna achieve together! We're not just making memories - we're making HISTORY! Our love story? It's the kind of epic that deserves a Netflix series! 🎬💥</p>
+                <br>
+                <p>Let's keep this fire burning, keep breaking boundaries, and keep showing the world what unstoppable love looks like! WE'RE JUST GETTING STARTED! 🔥🎄</p>
+                <br>
+                <p>Merry Christmas to the most incredible person on this planet! LET'S GOOO! 💯🎉</p>
+                <br>
+                <p style="text-align: right;">Your hype man forever,<br>Icebear Minh Tri 🐻‍❄️⚡</p>`
+            },
+            romantic: {
+                emoji: '🌹',
+                message: `<p>My Beloved Chloe,</p>
+                <br>
+                <p>As snowflakes dance outside our window this Christmas, I find myself lost in thoughts of you. Eight years ago, on September 4th, 2017, fate brought two souls together, and since that moment, my world has been painted in colors I never knew existed.</p>
+                <br>
+                <p>You are the poetry my heart has always longed to write, the melody that makes my soul sing, the gentle sunrise after the darkest night. In your eyes, I've found home. In your embrace, I've discovered peace. In your love, I've learned what it truly means to be alive.</p>
+                <br>
+                <p>Through seasons of joy and storms of challenge, our love has only grown deeper, richer, more profound. Like fine wine, we've aged beautifully together, becoming more precious with each passing year.</p>
+                <br>
+                <p>This Christmas, under the starlit sky, I make you this promise: I will love you in every lifetime, in every universe, in every possible reality. You are my always, my eternity, my everything.</p>
+                <br>
+                <p>Merry Christmas, my darling. You are the greatest gift life has ever given me. 🌹✨</p>
+                <br>
+                <p style="text-align: right;">Eternally yours,<br>Minh Tri (Icebear)</p>`
+            },
+            playful: {
+                emoji: '🎮',
+                message: `<p>Hey Player 2! 🎮</p>
+                <br>
+                <p>Achievement Unlocked: 8 YEARS OF LEGENDARY CO-OP! 🏆 Starting from September 4th, 2017, we've been the ultimate gaming duo! No continues needed, no game overs - just pure winning! 🎯</p>
+                <br>
+                <p>You're like the perfect loot drop in my life - rare, valuable, and makes everything 100x more fun! Together, we've defeated boss battles called "High School Drama" and "College Stress." Current mission: Conquer life like the pros we are! 💪🎲</p>
+                <br>
+                <p>This Christmas, I'm grateful for my favorite co-op partner! You've got the best stats: Cuteness Level 999, Kindness Maxed Out, and Awesomeness OVER 9000! 📊✨</p>
+                <br>
+                <p>Ready for the next level? Let's speedrun through life together, collect all the happy memories, and unlock the "Forever Together" ending! GG EZ! 🎮🎄</p>
+                <br>
+                <p>Merry Christmas to my MVP! Keep being legendary! 🎉🌟</p>
+                <br>
+                <p style="text-align: right;">Your P1,<br>Icebear Minh Tri 🐻‍❄️🕹️</p>`
+            },
+            poetic: {
+                emoji: '📖',
+                message: `<p>Dearest Chloe,</p>
+                <br>
+                <p>In the quiet whispers of winter's embrace,<br>
+                I count the seasons since we first met face to face.<br>
+                September fourth, two thousand seventeen,<br>
+                The day my world found its most beautiful scene.</p>
+                <br>
+                <p>Eight years have waltzed by like snowflakes in flight,<br>
+                Each moment with you feels perfectly right.<br>
+                Through innocent days and storms we've endured,<br>
+                Our love remains steadfast, forever assured.</p>
+                <br>
+                <p>You are the carol that makes my heart sing,<br>
+                The warmth of summer, the hope of spring.<br>
+                In your laughter, I find my peace,<br>
+                A love that time will never cease.</p>
+                <br>
+                <p>This Christmas night, beneath stars above,<br>
+                I celebrate eight years of our endless love.<br>
+                Here's to forever, my darling, my light,<br>
+                Merry Christmas, my love, my everything bright. 🌟✨</p>
+                <br>
+                <p style="text-align: right;">Yours in verse and life,<br>Minh Tri (Icebear)</p>`
+            }
+        };
+
+        let currentMode = 'warm';
+        const wishModeBtn = document.getElementById('wish-mode-btn');
+        const messageBox = document.getElementById('message-box');
+        const modeOrder = ['warm', 'cute', 'fire', 'romantic', 'playful', 'poetic'];
+
+        wishModeBtn.addEventListener('click', () => {
+            const currentIndex = modeOrder.indexOf(currentMode);
+            const nextIndex = (currentIndex + 1) % modeOrder.length;
+            currentMode = modeOrder[nextIndex];
+            
+            const mode = wishModes[currentMode];
+            wishModeBtn.textContent = `Wish Mode: ${currentMode.charAt(0).toUpperCase() + currentMode.slice(1)} ${mode.emoji}`;
+            
+            // Fade out effect
+            messageBox.style.opacity = '0';
+            messageBox.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                messageBox.innerHTML = mode.message;
+                messageBox.style.opacity = '1';
+                messageBox.style.transform = 'scale(1)';
+            }, 300);
+        });
+    </script>
+</body>
+</html>
